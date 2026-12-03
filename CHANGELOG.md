@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## Mother Mentor Alpha 70 · Enrollment guard
+## Mother Mentor Alpha 71 · Todo batch
 
-- Export Mother Mentor `0.1.70-UCSW-416-ENROLLMENT-GUARD-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-70-UCSW-416-ENROLLMENT-GUARD-MOH-SNAPSHOT` with Core version code 206. [CHW #1270](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1270)
+- Export Mother Mentor `0.1.71-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-71-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 207. The library includes per-child feeding, enrollment guards and separate moved-area capture. [UCSW-414](https://multica.ai/ucs-workspace/issues/UCSW-414)
 
 ## Mother Mentor Batch 2 publication preparation
 
