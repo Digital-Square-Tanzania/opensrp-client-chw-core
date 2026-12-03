@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## Mother Mentor Alpha 73 · Todo batch
+## Mother Mentor Alpha 74 · Todo batch
 
-- Export Mother Mentor `0.1.73-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-73-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 209. The library includes per-child feeding, enrollment guards, wizard episode separation and separate moved-area capture. [UCSW-414](https://multica.ai/ucs-workspace/issues/UCSW-414)
+- Export Mother Mentor `0.1.74-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-74-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 210. The library includes per-child feeding, enrollment guards, wizard episode separation and separate moved-area capture. [UCSW-414](https://multica.ai/ucs-workspace/issues/UCSW-414)
 
 ## Mother Mentor Batch 2 publication preparation
 
