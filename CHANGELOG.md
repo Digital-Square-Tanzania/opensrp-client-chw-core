@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Mother Mentor Alpha 75 · Todo batch
+
+- Export Mother Mentor `0.1.75-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-75-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 211 for the Kiswahili child-feeding label update. [CHW #1269](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1269)
+
 ## Mother Mentor Alpha 74 · Todo batch
 
 - Export Mother Mentor `0.1.74-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-74-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 210. The library includes per-child feeding, enrollment guards, wizard episode separation and separate moved-area capture. [UCSW-414](https://multica.ai/ucs-workspace/issues/UCSW-414)
