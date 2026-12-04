@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Mother Mentor Alpha 81 · Beta.16 UAT recovery
+
+- Export Mother Mentor `1.0.0-UCSW-429-BETA16-SNAPSHOT` (code 81) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-81-UCSW-429-BETA16-MOH-SNAPSHOT` (code 217).
+  [UCSW-429](https://multica.ai/ucs-workspace/issues/UCSW-429)
+
 ## Mother Mentor Alpha 80 · Beta.14 UAT recovery
 
 - Export Mother Mentor `1.0.0-UCSW-429-BETA14-SNAPSHOT` (code 80) through Core
