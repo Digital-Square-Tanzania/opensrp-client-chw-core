@@ -779,7 +779,7 @@ dependencies {
         exclude group: 'id.zelory', module: 'compressor'
     }
 
-    api('org.smartregister:opensrp-chw-mother-mentor:1.0.0-UCSW-423-UAT-SNAPSHOT@aar') {
+    api('org.smartregister:opensrp-chw-mother-mentor:1.0.0-UCSW-429-BETA14-SNAPSHOT@aar') {
         transitive = true
         exclude group: 'org.smartregister', module: 'opensrp-client-core'
         exclude group: 'org.smartregister', module: 'opensrp-client-native-form'
