@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+- Export KVP `2.0.9-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` for Kituoni Biomedical completion (UCSW-407).
+
+
+- Export KVP `2.0.8-KITUONI-UCSW-401-DIABETES-TIMESTAMPS-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-401-DIABETES-TIMESTAMPS-SNAPSHOT` for PrEP draft timestamp compatibility (UCSW-401).
+
+- Export KVP `2.0.8-KITUONI-UCSW-401-PROFILE-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-401-PROFILE-SNAPSHOT` for the PrEP profile lifecycle repair (UCSW-401).
+
+- Export KVP `2.0.8-KITUONI-UCSW-366-COMBINED-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-366-COMBINED-SNAPSHOT` for the Kituoni PrEP combined delivery (UCSW-366).
+
 ### Fixed
 
 - Record a failed local MARP projection attempt only after checking the exact service-card event against persisted service data. Export KVP `2.0.5-KITUONI-UCSW-200-VISIT-23-SNAPSHOT` for this stack. Select Core `2.2.4-KITUONI-UCSW-200-VISIT-23-SNAPSHOT` (code 194) with the existing `-PVERSION_NAME` and `-PVERSION_CODE` build properties for the Kituoni candidate. The existing Mother Mentor alpha retains its landed release revision (UCSW-200).
