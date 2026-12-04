@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Mother Mentor Alpha 77 · Todo batch
+
+- Export Mother Mentor `0.1.77-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-77-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 213 for the synced Partner routing correction. [CHW #1276](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1276)
+
 ## Mother Mentor Alpha 76 · Todo batch
 
 - Export Mother Mentor `0.1.76-UCSW-414-TODO-BATCH-SNAPSHOT` through Core `2.2.0-MOTHER-MENTOR-ALPHA-76-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core version code 212 for the Mama Kinara All Clients enrollment lookup. [CHW #1276](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1276)
