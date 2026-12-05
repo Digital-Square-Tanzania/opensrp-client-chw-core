@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
-- Export Mother Mentor `1.0.2-SNAPSHOT` (code 83) through Core
-  `2.2.0-MOTHER-MENTOR-ALPHA-83-MOH-SNAPSHOT` (code 219) for the re-test
-  prompt and breastfeeding changes.
+- Export Mother Mentor `1.0.3-SNAPSHOT` (code 84) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-84-MOH-SNAPSHOT` (code 220) for the re-test
+  prompt and breastfeeding changes, including the native screening notes.
+  [UCSW-439](https://multica.ai/ucs-workspace/issues/UCSW-439)
   [UCSW-434](https://multica.ai/ucs-workspace/issues/UCSW-434)
 
 ## Mother Mentor Alpha 82 — 2026-12-05
