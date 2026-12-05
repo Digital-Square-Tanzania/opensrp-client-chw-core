@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Export Mother Mentor `1.0.2-SNAPSHOT` (code 83) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-83-MOH-SNAPSHOT` (code 219) for the re-test
+  prompt and breastfeeding changes.
+  [UCSW-434](https://multica.ai/ucs-workspace/issues/UCSW-434)
+
 ## Mother Mentor Alpha 82 — 2026-12-05
 
 - Export Mother Mentor `1.0.1-SNAPSHOT` (code 82) through Core
