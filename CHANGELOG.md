@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
-- Export Mother Mentor `1.0.4-SNAPSHOT` (code 85) through Core
-  `2.2.0-MOTHER-MENTOR-ALPHA-85-MOH-SNAPSHOT` (code 221) for the Child EID
-  HEI reopen and standalone confirmation History fixes.
+- Export Mother Mentor `1.0.5-SNAPSHOT` (code 86) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-86-MOH-SNAPSHOT` (code 222) with the Child EID
+  HEI save/reopen correction and the standalone confirmation History fix.
+  [UCSW-437](https://multica.ai/ucs-workspace/issues/UCSW-437)
   [UCSW-439](https://multica.ai/ucs-workspace/issues/UCSW-439)
   [UCSW-434](https://multica.ai/ucs-workspace/issues/UCSW-434)
 
