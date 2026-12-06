@@ -2,12 +2,14 @@ package org.smartregister.chw.core.activity;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
@@ -17,7 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.vijay.jsonwizard.constants.JsonFormConstants;
 import com.vijay.jsonwizard.domain.Form;
 
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 import org.smartregister.chw.core.R;
 import org.smartregister.chw.core.contract.CoreAllClientsMemberContract;
@@ -130,9 +132,14 @@ public abstract class CoreAllClientsMemberProfileActivity extends CoreFamilyOthe
         super.onOptionsItemSelected(item);
         int itemId = item.getItemId();
         if (itemId == R.id.action_location_info) {
+            CommonPersonObjectClient family = getFamilyRegistrationDetails();
+            if (family == null) {
+                Toast.makeText(this, R.string.family_details_not_available, Toast.LENGTH_SHORT).show();
+                return true;
+            }
             JSONObject preFilledForm = CoreJsonFormUtils.getAutoPopulatedJsonEditFormString(
                     CoreConstants.JSON_FORM.getFamilyDetailsRegister(), this,
-                    getFamilyRegistrationDetails(), Utils.metadata().familyRegister.updateEventType);
+                    family, Utils.metadata().familyRegister.updateEventType);
             if (preFilledForm != null) startFormActivity(preFilledForm);
             return true;
         }
@@ -140,11 +147,16 @@ public abstract class CoreAllClientsMemberProfileActivity extends CoreFamilyOthe
     }
 
 
-    @NotNull
+    @Nullable
     protected CommonPersonObjectClient getFamilyRegistrationDetails() {
-        //Update common person client object with all details from family register table
+        if (TextUtils.isEmpty(familyBaseEntityId)) {
+            return null;
+        }
         final CommonPersonObject personObject = getCommonRepository(Utils.metadata().familyRegister.tableName)
                 .findByBaseEntityId(familyBaseEntityId);
+        if (personObject == null) {
+            return null;
+        }
         CommonPersonObjectClient commonPersonObjectClient = new CommonPersonObjectClient(personObject.getCaseId(),
                 personObject.getDetails(), "");
         commonPersonObjectClient.setColumnmaps(personObject.getColumnmaps());
