@@ -475,6 +475,7 @@
 
     <!---All Clients Register -->
     <string name="return_to_all_client">Rudi kwa wateja wote</string>
+    <string name="family_details_not_available">Taarifa za kaya hazipatikani kwa mteja huyu</string>
     <string name="return_to_notification_details">Rudi kwenye mrejesho</string>
 
     <string name="indicator">Kiashiria</string>
