@@ -49,7 +49,7 @@ public class CoreMalariaRegisterQueryTest extends BaseUnitTest {
         TestFragment(CommonRepository repository, RecyclerViewPaginatedAdapter adapter) {
             this.repository = repository;
             clientAdapter = adapter;
-            mainSelect = "SELECT id AS _id FROM ec_family_member";
+            mainSelect = "SELECT id AS _id FROM ec_family_member WHERE id IS NOT NULL";
             Sortqueries = "id";
         }
 
