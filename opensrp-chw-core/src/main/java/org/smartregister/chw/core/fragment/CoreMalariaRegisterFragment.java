@@ -1,6 +1,7 @@
 package org.smartregister.chw.core.fragment;
 
 import android.database.Cursor;
+import android.database.DatabaseUtils;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -171,27 +172,17 @@ public abstract class CoreMalariaRegisterFragment extends BaseMalariaRegisterFra
         SmartRegisterQueryBuilder sqb = new SmartRegisterQueryBuilder(mainSelect);
 
         String query = "";
-        StringBuilder customFilter = new StringBuilder();
-        if (StringUtils.isNotBlank(filters)) {
-            customFilter.append(MessageFormat.format(" and ( {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.FIRST_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.LAST_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.MIDDLE_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ) ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.UNIQUE_ID, filters));
-
-        }
-        if (dueFilterActive) {
-            customFilter.append(MessageFormat.format(" and ( {0}) ", presenter().getDueFilterCondition()));
-        }
+        String customFilter = browseFilter();
         try {
             if (isValidFilterForFts(commonRepository())) {
 
-                String myquery = QueryBuilder.getQuery(joinTables, mainCondition, tablename, customFilter.toString(), clientAdapter, Sortqueries);
+                String myquery = QueryBuilder.getQuery(joinTables, mainCondition, tablename, customFilter, clientAdapter, Sortqueries);
                 List<String> ids = commonRepository().findSearchIds(myquery);
                 query = sqb.toStringFts(ids, tablename, CommonRepository.ID_COLUMN,
                         Sortqueries);
                 query = sqb.Endquery(query);
             } else {
-                sqb.addCondition(customFilter.toString());
+                sqb.addCondition(customFilter);
                 query = sqb.orderbyCondition(Sortqueries);
                 query = sqb.Endquery(sqb.addlimitandOffset(query, clientAdapter.getCurrentlimit(), clientAdapter.getCurrentoffset()));
 
@@ -203,25 +194,27 @@ public abstract class CoreMalariaRegisterFragment extends BaseMalariaRegisterFra
         return query;
     }
 
+    private String browseFilter() {
+        StringBuilder condition = new StringBuilder();
+        if (StringUtils.isNotBlank(filters)) {
+            String pattern = DatabaseUtils.sqlEscapeString("%" + filters + "%");
+            String table = CoreConstants.TABLE_NAME.FAMILY_MEMBER;
+            condition.append(MessageFormat.format(" and ( {0}.{1} like {2} ", table, DBConstants.KEY.FIRST_NAME, pattern));
+            condition.append(MessageFormat.format(" or {0}.{1} like {2} ", table, DBConstants.KEY.LAST_NAME, pattern));
+            condition.append(MessageFormat.format(" or {0}.{1} like {2} ", table, DBConstants.KEY.MIDDLE_NAME, pattern));
+            condition.append(MessageFormat.format(" or {0}.{1} like {2} ) ", table, DBConstants.KEY.UNIQUE_ID, pattern));
+        }
+        if (dueFilterActive) {
+            condition.append(MessageFormat.format(" and ( {0}) ", presenter().getDueFilterCondition()));
+        }
+        return condition.toString();
+    }
 
     @Override
     public void countExecute() {
         Cursor c = null;
         try {
-
-            String query = "select count(*) from " + presenter().getMainTable() + " inner join " + CoreConstants.TABLE_NAME.FAMILY_MEMBER +
-                    " on " + presenter().getMainTable() + "." + DBConstants.KEY.BASE_ENTITY_ID + " = " +
-                    CoreConstants.TABLE_NAME.FAMILY_MEMBER + "." + DBConstants.KEY.BASE_ENTITY_ID +
-                    " where " + presenter().getMainCondition();
-
-            if (StringUtils.isNotBlank(filters)) {
-                query = query + " and ( " + filters + " ) ";
-            }
-
-            if (dueFilterActive) {
-                query = query + " and ( " + presenter().getDueFilterCondition() + " ) ";
-            }
-
+            String query = "select count(*) from (" + mainSelect + browseFilter() + ")";
             c = commonRepository().rawCustomQueryForAdapter(query);
             c.moveToFirst();
             clientAdapter.setTotalcount(c.getInt(0));
