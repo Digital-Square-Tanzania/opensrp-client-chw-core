@@ -1,6 +1,7 @@
 package org.smartregister.chw.core;
 
 import android.database.Cursor;
+import android.database.DatabaseUtils;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -22,7 +23,6 @@ import org.smartregister.commonregistry.CommonRepository;
 import org.smartregister.cursoradapter.SmartRegisterQueryBuilder;
 import org.smartregister.view.customcontrols.CustomFontTextView;
 
-import java.text.MessageFormat;
 import java.util.List;
 
 import timber.log.Timber;
@@ -115,25 +115,18 @@ public class CoreHpsRegisterFragment extends BaseHpsRegisterFragment {
         SmartRegisterQueryBuilder sqb = new SmartRegisterQueryBuilder(mainSelect);
 
         String query = "";
-        StringBuilder customFilter = new StringBuilder();
-        if (StringUtils.isNotBlank(filters)) {
-            customFilter.append(MessageFormat.format(" and ( {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.FIRST_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.LAST_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.MIDDLE_NAME, filters));
-            customFilter.append(MessageFormat.format(" or {0}.{1} like ''%{2}%'' ) ", CoreConstants.TABLE_NAME.FAMILY_MEMBER, DBConstants.KEY.UNIQUE_ID, filters));
-
-        }
+        String customFilter = getSearchCondition(getSearchTable(tablename), filters);
 
         try {
             if (isValidFilterForFts(commonRepository())) {
 
-                String myquery = QueryBuilder.getQuery(joinTables, mainCondition, tablename, customFilter.toString(), clientAdapter, Sortqueries);
+                String myquery = QueryBuilder.getQuery(joinTables, mainCondition, tablename, customFilter, clientAdapter, Sortqueries);
                 List<String> ids = commonRepository().findSearchIds(myquery);
                 query = sqb.toStringFts(ids, tablename, CommonRepository.ID_COLUMN,
                         Sortqueries);
                 query = sqb.Endquery(query);
             } else {
-                sqb.addCondition(customFilter.toString());
+                sqb.addCondition(customFilter);
                 query = sqb.orderbyCondition(Sortqueries);
                 query = sqb.Endquery(sqb.addlimitandOffset(query, clientAdapter.getCurrentlimit(), clientAdapter.getCurrentoffset()));
 
@@ -145,37 +138,39 @@ public class CoreHpsRegisterFragment extends BaseHpsRegisterFragment {
         return query;
     }
 
+    private static String getSearchTable(String registerTable) {
+        return CoreConstants.TABLE_NAME.HPS_HOUSEHOLD.equalsIgnoreCase(registerTable)
+                ? CoreConstants.TABLE_NAME.FAMILY : CoreConstants.TABLE_NAME.FAMILY_MEMBER;
+    }
+
+    private static String getSearchCondition(String table, String search) {
+        if (StringUtils.isBlank(search)) {
+            return "";
+        }
+        String pattern = DatabaseUtils.sqlEscapeString("%" + search + "%");
+        String columnPrefix = table + ".";
+        String condition = columnPrefix + DBConstants.KEY.FIRST_NAME + " like " + pattern
+                + " or " + columnPrefix + DBConstants.KEY.LAST_NAME + " like " + pattern;
+        if (CoreConstants.TABLE_NAME.FAMILY_MEMBER.equals(table)) {
+            condition += " or " + columnPrefix + DBConstants.KEY.MIDDLE_NAME + " like " + pattern;
+        }
+        return "and (" + condition + " or " + columnPrefix + DBConstants.KEY.UNIQUE_ID + " like " + pattern + ")";
+    }
 
     @Override
     public void countExecute() {
         Cursor c = null;
         try {
             String query = "";
-            if (presenter().getMainTable() != null) {
-                if (presenter().getMainTable().equalsIgnoreCase(CoreConstants.TABLE_NAME.HPS_MEMBERS)) {
-                    query = "select count(*) from " + presenter().getMainTable() + " inner join " + CoreConstants.TABLE_NAME.FAMILY_MEMBER +
-                            " on " + presenter().getMainTable() + "." + DBConstants.KEY.BASE_ENTITY_ID + " = " +
-                            CoreConstants.TABLE_NAME.FAMILY_MEMBER + "." + DBConstants.KEY.BASE_ENTITY_ID +
-                            " where " + presenter().getMainCondition();
-
-                    if (StringUtils.isNotBlank(filters)) {
-                        query = query + " and ( " + filters + " ) ";
-                    }
-                } else if (presenter().getMainTable().equalsIgnoreCase(CoreConstants.TABLE_NAME.HPS_HOUSEHOLD)) {
-                    query = "select count(*) from " + presenter().getMainTable() + " inner join " + CoreConstants.TABLE_NAME.FAMILY +
-                            " on " + presenter().getMainTable() + "." + DBConstants.KEY.BASE_ENTITY_ID + " = " +
-                            CoreConstants.TABLE_NAME.FAMILY + "." + DBConstants.KEY.BASE_ENTITY_ID +
-                            " where " + presenter().getMainCondition();
-
-                    if (StringUtils.isNotBlank(filters)) {
-                        query = query + " and ( " + filters + " ) ";
-                    }
-                }
+            String registerTable = presenter().getMainTable();
+            if (CoreConstants.TABLE_NAME.HPS_MEMBERS.equalsIgnoreCase(registerTable)
+                    || CoreConstants.TABLE_NAME.HPS_HOUSEHOLD.equalsIgnoreCase(registerTable)) {
+                String searchTable = getSearchTable(registerTable);
+                query = "select count(*) from " + registerTable + " inner join " + searchTable
+                        + " on " + registerTable + "." + DBConstants.KEY.BASE_ENTITY_ID + " = "
+                        + searchTable + "." + DBConstants.KEY.BASE_ENTITY_ID
+                        + " where " + presenter().getMainCondition() + " " + getSearchCondition(searchTable, filters);
             }
-
-
-
-
             c = commonRepository().rawCustomQueryForAdapter(query);
             c.moveToFirst();
             clientAdapter.setTotalcount(c.getInt(0));
