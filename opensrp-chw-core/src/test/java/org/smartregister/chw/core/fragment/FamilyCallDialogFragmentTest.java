@@ -1,11 +1,21 @@
 package org.smartregister.chw.core.fragment;
 
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import org.greenrobot.eventbus.EventBus;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
+import org.robolectric.Robolectric;
+import org.robolectric.annotation.Config;
 import org.smartregister.chw.core.BaseUnitTest;
 import org.smartregister.chw.core.contract.FamilyCallDialogContract;
 
@@ -21,6 +31,31 @@ public class FamilyCallDialogFragmentTest extends BaseUnitTest {
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
+    }
+
+    @Test
+    @Config(application = Application.class)
+    public void registersOnlyOnceWhenDialogRestarts() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        FamilyCallDialogFragment dialog = new TestDialog();
+        EventBus eventBus = EventBus.getDefault();
+        try {
+            dialog.show(activity.getFragmentManager(), "call");
+            activity.getFragmentManager().executePendingTransactions();
+            dialog.onStop();
+            dialog.onStart();
+
+            Assert.assertTrue(eventBus.isRegistered(dialog));
+        } finally {
+            eventBus.unregister(dialog);
+        }
+    }
+
+    public static class TestDialog extends FamilyCallDialogFragment {
+        @Override
+        public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+            return new View(inflater.getContext());
+        }
     }
 
     @Test

@@ -74,7 +74,10 @@ public class FamilyCallDialogFragment extends DialogFragment implements FamilyCa
     @Override
     public void onStart() {
         super.onStart();
-        EventBus.getDefault().register(this);
+        EventBus eventBus = EventBus.getDefault();
+        if (!eventBus.isRegistered(this)) {
+            eventBus.register(this);
+        }
     }
 
     @Override
