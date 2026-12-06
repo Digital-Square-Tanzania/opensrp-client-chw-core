@@ -6,7 +6,9 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.robolectric.Shadows.shadowOf;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
@@ -22,12 +24,24 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowToast;
 import org.robolectric.util.ReflectionHelpers;
+import org.smartregister.Context;
+import org.smartregister.CoreLibrary;
 import org.smartregister.chw.core.R;
+import org.smartregister.chw.core.activity.ChwP2pModeSelectActivity;
 import org.smartregister.chw.core.adapter.NavigationAdapter;
 import org.smartregister.chw.core.contract.NavigationContract;
 import org.smartregister.chw.core.model.NavigationOption;
 import org.smartregister.chw.core.utils.CoreConstants;
+import org.smartregister.p2p.P2PLibrary;
+import org.smartregister.p2p.authorizer.P2PAuthorizationService;
+import org.smartregister.p2p.model.AppDatabase;
+import org.smartregister.p2p.model.dao.ReceiverTransferDao;
+import org.smartregister.p2p.model.dao.SenderTransferDao;
+import org.smartregister.repository.AllSharedPreferences;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -91,6 +105,62 @@ public class NavigationMenuActivityBindingTest {
         click(CoreConstants.DrawerMenu.MOTHER_MENTOR, host);
 
         assertLaunch(host, MotherMentorActivity.class);
+    }
+
+    @Test
+    @Config(shadows = P2pDatabaseShadow.class)
+    public void deviceToDeviceSyncRequiresASignedInP2pUserWithATeam() {
+        AllClientsActivity host = create(AllClientsActivity.class).get();
+        shadowOf(host.getApplication()).grantPermissions(
+                Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE);
+        CoreLibrary previousCore = ReflectionHelpers.getStaticField(CoreLibrary.class, "instance");
+        P2PLibrary previousP2p = ReflectionHelpers.getStaticField(P2PLibrary.class, "instance");
+        Context context = mock(Context.class);
+        AllSharedPreferences preferences = mock(AllSharedPreferences.class);
+        when(context.allSharedPreferences()).thenReturn(preferences);
+        when(context.IsUserLoggedOut()).thenReturn(false);
+        when(preferences.fetchRegisteredANM()).thenReturn("current-provider");
+        when(preferences.fetchDefaultTeamId("current-provider")).thenReturn("current-team");
+        CoreLibrary.reset(context);
+        ReflectionHelpers.setStaticField(P2PLibrary.class, "instance", null);
+        try {
+            menu.startP2PActivity(host);
+            assertTrue(host.launches.isEmpty());
+            assertEquals(host.getString(R.string.device_to_device_sync_unavailable),
+                    ShadowToast.getTextOfLatestToast());
+
+            P2PLibrary.init(new P2PLibrary.Options(host.getApplicationContext(), "previous-team",
+                    "previous-provider", mock(P2PAuthorizationService.class),
+                    mock(ReceiverTransferDao.class), mock(SenderTransferDao.class)));
+            menu.startP2PActivity(host);
+            assertTrue(host.launches.isEmpty());
+
+            when(preferences.fetchRegisteredANM()).thenReturn("previous-provider");
+            menu.startP2PActivity(host);
+            assertTrue(host.launches.isEmpty());
+
+            when(preferences.fetchDefaultTeamId("previous-provider")).thenReturn("previous-team");
+            when(context.IsUserLoggedOut()).thenReturn(true);
+            menu.startP2PActivity(host);
+            assertTrue(host.launches.isEmpty());
+
+            when(context.IsUserLoggedOut()).thenReturn(false);
+            menu.startP2PActivity(host);
+            assertEquals(1, host.launches.size());
+            assertEquals(ChwP2pModeSelectActivity.class.getName(),
+                    host.launches.get(0).getComponent().getClassName());
+        } finally {
+            ReflectionHelpers.setStaticField(P2PLibrary.class, "instance", previousP2p);
+            ReflectionHelpers.setStaticField(CoreLibrary.class, "instance", previousCore);
+        }
+    }
+
+    @Implements(AppDatabase.class)
+    public static class P2pDatabaseShadow {
+        @Implementation
+        protected static AppDatabase getInstance(android.content.Context context, String passphrase) {
+            return null;
+        }
     }
 
     @Test

@@ -26,7 +26,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.ybq.android.spinkit.style.FadingCircle;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
+import org.smartregister.Context;
+import org.smartregister.CoreLibrary;
 import org.smartregister.chw.core.R;
 import org.smartregister.chw.core.activity.ChwP2pModeSelectActivity;
 import org.smartregister.chw.core.activity.CoreCommunityRespondersRegisterActivity;
@@ -39,7 +42,9 @@ import org.smartregister.chw.core.model.NavigationOption;
 import org.smartregister.chw.core.presenter.NavigationPresenter;
 import org.smartregister.chw.core.utils.CoreConstants;
 import org.smartregister.domain.FetchStatus;
+import org.smartregister.p2p.P2PLibrary;
 import org.smartregister.receiver.SyncStatusBroadcastReceiver;
+import org.smartregister.repository.AllSharedPreferences;
 import org.smartregister.util.LangUtils;
 import org.smartregister.util.PermissionUtils;
 import org.smartregister.view.activity.StatsActivity;
@@ -416,10 +421,31 @@ public class NavigationMenu implements NavigationContract.View, SyncStatusBroadc
     }
 
     public void startP2PActivity(@NonNull Activity activity) {
+        if (!isP2pAvailable()) {
+            Toast.makeText(activity, R.string.device_to_device_sync_unavailable, Toast.LENGTH_LONG).show();
+            return;
+        }
         if (PermissionUtils.isPermissionGranted(activity
                 , new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE}
                 , CoreConstants.RQ_CODE.STORAGE_PERMISIONS)) {
             activity.startActivity(new Intent(activity, ChwP2pModeSelectActivity.class));
+        }
+    }
+
+    private boolean isP2pAvailable() {
+        Context context = CoreLibrary.getInstance().context();
+        if (context.IsUserLoggedOut()) {
+            return false;
+        }
+        AllSharedPreferences preferences = context.allSharedPreferences();
+        String username = preferences.fetchRegisteredANM();
+        if (StringUtils.isBlank(username) || StringUtils.isBlank(preferences.fetchDefaultTeamId(username))) {
+            return false;
+        }
+        try {
+            return username.equalsIgnoreCase(P2PLibrary.getInstance().getUsername());
+        } catch (IllegalStateException e) {
+            return false;
         }
     }
 

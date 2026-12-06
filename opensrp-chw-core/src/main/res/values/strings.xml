@@ -37,6 +37,7 @@
 
     <!--Navigation side menu -->
     <string name="device_to_device">Device-to-device sync</string>
+    <string name="device_to_device_sync_unavailable">Device-to-device sync is unavailable. Sign in with an account assigned to a team.</string>
     <string name="choose_language">Choose language</string>
     <string name="menu_all_clients">All Clients</string>
     <string name="menu_all_families">All Families</string>
