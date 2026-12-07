@@ -44,7 +44,6 @@ import org.smartregister.chw.harmreduction.dao.HarmReductionUsedNeedlesAndSyring
 import org.smartregister.chw.hivst.dao.HivstMobilizationDao;
 import org.smartregister.chw.hps.dao.HpsDao;
 import org.smartregister.chw.hts.dao.HtsDao;
-import org.smartregister.chw.hts.dao.HtsDao;
 import org.smartregister.chw.kvp.util.MarpVisitProcessing;
 import org.smartregister.chw.lab.LabLibrary;
 import org.smartregister.chw.lab.dao.LabDao;

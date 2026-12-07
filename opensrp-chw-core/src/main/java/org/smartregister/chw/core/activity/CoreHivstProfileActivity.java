@@ -9,7 +9,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.RelativeLayout;
@@ -87,8 +86,8 @@ public abstract class CoreHivstProfileActivity extends BaseHivstProfileActivity 
 
     @SuppressLint("LogNotTimber")
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreation() {
+        super.onCreation();
         initializeNotificationReferralRecyclerView();
         updateToolbarTitle(this, R.id.toolbar_title, memberObject.getFamilyName());
 
@@ -100,7 +99,10 @@ public abstract class CoreHivstProfileActivity extends BaseHivstProfileActivity 
 
     @Override
     protected void setupViews() {
-        super.setupViews();
+        // The base profile posts this callback even when a logged-out resume redirects.
+        if (memberObject != null && !context().IsUserLoggedOut()) {
+            super.setupViews();
+        }
     }
 
 

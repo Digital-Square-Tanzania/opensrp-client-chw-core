@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+- Export Mother Mentor `1.0.5-SNAPSHOT` (code 86) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-86-MOH-SNAPSHOT` (code 222) with the Child EID
+  HEI save/reopen correction and the standalone confirmation History fix.
+  [UCSW-437](https://multica.ai/ucs-workspace/issues/UCSW-437)
+  [UCSW-439](https://multica.ai/ucs-workspace/issues/UCSW-439)
+  [UCSW-434](https://multica.ai/ucs-workspace/issues/UCSW-434)
+
 - Export KVP `2.0.9-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` for Kituoni Biomedical completion (UCSW-407).
 
 
@@ -39,6 +46,191 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Resolve the existing JarJar Gradle plugin from a checkout-local Maven repository scoped to its exact snapshot, with upstream Apache-2.0 and MIT notices (UCSW-48).
 - Resolve the existing OpenSRP Plan Evaluator `0.0.19-SNAPSHOT` from a repository restricted to that exact coordinate, with the upstream Apache-2.0 attribution and license (UCSW-48).
 - Export KVP `2.0.2-KITUONI-UCSW-48-VISIT-9-RECOVERY1-SNAPSHOT` for the Kituoni Biomedical completion repair and set the Core version code to 190 (UCSW-48).
+
+## Mother Mentor Alpha 82 — 2026-12-05
+
+- Export Mother Mentor `1.0.1-SNAPSHOT` (code 82) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-82-MOH-SNAPSHOT` with version code 218.
+
+## Mother Mentor Alpha 81 · Beta.16 UAT recovery
+
+- Export Mother Mentor `1.0.0-UCSW-429-BETA16-SNAPSHOT` (code 81) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-81-UCSW-429-BETA16-MOH-SNAPSHOT` (code 217).
+  [UCSW-429](https://multica.ai/ucs-workspace/issues/UCSW-429)
+
+## Mother Mentor Alpha 80 · Beta.14 UAT recovery
+
+- Export Mother Mentor `1.0.0-UCSW-429-BETA14-SNAPSHOT` (code 80) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-80-UCSW-429-BETA14-MOH-SNAPSHOT` (code 216).
+  [UCSW-429](https://multica.ai/ucs-workspace/issues/UCSW-429)
+
+## Mother Mentor Alpha 79 · UAT batch
+
+- Export Mother Mentor `1.0.0-UCSW-423-UAT-SNAPSHOT` (code 79) through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-79-UCSW-423-UAT-MOH-SNAPSHOT` (code 215).
+  [UCSW-423](https://multica.ai/ucs-workspace/issues/UCSW-423)
+
+## Mother Mentor Alpha 78 — 2026-12-04
+
+- Export Mother Mentor `1.0.0-SNAPSHOT` through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-78-MOH-SNAPSHOT` with version code 214.
+
+## Mother Mentor Alpha 77 · Todo batch
+
+- Export Mother Mentor `0.1.77-UCSW-414-TODO-BATCH-SNAPSHOT` through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-77-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core
+  version code 213 for the synced Partner routing correction.
+  [CHW #1276](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1276)
+
+## Mother Mentor Alpha 76 · Todo batch
+
+- Export Mother Mentor `0.1.76-UCSW-414-TODO-BATCH-SNAPSHOT` through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-76-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core
+  version code 212 for the Mama Kinara All Clients enrollment lookup.
+  [CHW #1276](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1276)
+
+## Mother Mentor Alpha 75 · Todo batch
+
+- Export Mother Mentor `0.1.75-UCSW-414-TODO-BATCH-SNAPSHOT` through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-75-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core
+  version code 211 for the Kiswahili child-feeding label update.
+  [CHW #1269](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1269)
+
+## Mother Mentor Alpha 74 · Todo batch
+
+- Export Mother Mentor `0.1.74-UCSW-414-TODO-BATCH-SNAPSHOT` through Core
+  `2.2.0-MOTHER-MENTOR-ALPHA-74-UCSW-414-TODO-BATCH-MOH-SNAPSHOT` with Core
+  version code 210. The library includes per-child feeding, enrollment guards,
+  wizard episode separation and separate moved-area capture.
+  [UCSW-414](https://multica.ai/ucs-workspace/issues/UCSW-414)
+
+## Mother Mentor Batch 2 publication preparation
+
+- Read Mapbox download credentials from local Gradle properties. Remove the tracked assignment from this release lineage. [UCSW-201](https://multica.ai/ucs-workspace/issues/UCSW-201)
+
+## Mother Mentor Alpha 69 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-69-UCSW-149-HEI-BREASTFEEDING-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.69-UCSW-149-HEI-BREASTFEEDING-SNAPSHOT` with Core library version code 205. [CHW #1252](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1252)
+
+## Mother Mentor Alpha 68 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-68-UCSW-147-CONFIRMATION-RESULT-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.68-UCSW-147-CONFIRMATION-RESULT-SNAPSHOT` and set the Core library version code
+  to 204. [CHW #1248](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1248)
+
+## Mother Mentor Alpha 67 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-67-UCSW-148-CHILD-SEX-CAPTIONS-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.67-UCSW-148-CHILD-SEX-CAPTIONS-SNAPSHOT` and set the Core library version code
+  to 203. [CHW #1247](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1247)
+
+## Mother Mentor Alpha 66 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-66-UCSW-146-POST-WEANING-CUTOFF-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.66-UCSW-146-POST-WEANING-CUTOFF-SNAPSHOT` and set the Core library version code
+  to 202. [CHW #1246](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1246)
+
+## Mother Mentor Alpha 65 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-65-UCSW-140-MTOTO-EID-DUE-TEST-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.65-UCSW-140-MTOTO-EID-DUE-TEST-SNAPSHOT` and set the Core library version code
+  to 201. [CHW #1245](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1245)
+
+## Mother Mentor Alpha 64 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-64-UCSW-139-MWENZI-EXIT-ALIGNMENT-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.64-UCSW-139-MWENZI-EXIT-ALIGNMENT-SNAPSHOT` and set the Core library version code to 200. [CHW #1242](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1242)
+
+## Mother Mentor Alpha 62 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-62-UCSW-142-WEANING-DATE-RECONCILED-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.62-UCSW-142-WEANING-DATE-RECONCILED-SNAPSHOT` and set the Core library version code to
+  198 for the Mtoto EID weaning-date and History correction. [CHW #1241](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1241)
+
+## Mother Mentor Alpha 61 — 2026-11-25
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-61-UCSW-151-MWENZI-DEATH-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.61-UCSW-151-MWENZI-DEATH-SNAPSHOT` and set the
+  Core library version code to 197 for the Mwenzi death propagation repair.
+  [CHW #1238](https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1238)
+
+## Mother Mentor Alpha 57 — 2026-11-24
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-57-UCSW-131-THIRD-EVENT-SAVE-CONFIRMATION-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.57-UCSW-131-THIRD-EVENT-SAVE-CONFIRMATION-SNAPSHOT`
+  and set the Core library version code to 193. [CHW #1240][m0]
+
+## Mother Mentor Alpha 56 — 2026-11-24
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-56-UCSW-130-HIDE-DEVELOPER-NOTES-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.56-UCSW-130-HIDE-DEVELOPER-NOTES-SNAPSHOT` and set
+  the Core library version code to 192. [CHW #1239][m9]
+
+## Mother Mentor Alpha 55 — 2026-11-24
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-55-UCSW-129-HOUSEHOLD-DEATH-STATUS-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.55-UCSW-129-HOUSEHOLD-DEATH-STATUS-SNAPSHOT` and set
+  the Core library version code to 191. [CHW #1238][m8]
+
+## Mother Mentor Alpha 54 — 2026-11-24
+
+Core snapshot
+2.2.0-MOTHER-MENTOR-ALPHA-54-UCSW-127-19-MONTH-CUTOFF-MOH-SNAPSHOT
+
+### Changed
+
+- Export Mother Mentor `0.1.54-UCSW-127-19-MONTH-CUTOFF-SNAPSHOT` for the
+  19-month cutoff and set the Core library version code to 190. [CHW #1236][m6]
+
+[m0]: https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1240
+[m6]: https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1236
+[m8]: https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1238
+[m9]: https://github.com/Digital-Square-Tanzania/opensrp-client-chw/issues/1239
 
 ## 2.2.0-MOTHER-MENTOR-ALPHA-53-UCSW-92-ENTRY-INTEGRATION-MOH-SNAPSHOT — 2026-11-22
 

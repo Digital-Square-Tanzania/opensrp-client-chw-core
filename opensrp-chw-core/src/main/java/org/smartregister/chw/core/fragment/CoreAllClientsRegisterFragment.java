@@ -15,6 +15,7 @@ import org.smartregister.chw.core.R;
 import org.smartregister.chw.core.custom_views.NavigationMenu;
 import org.smartregister.chw.core.presenter.CoreAllClientsRegisterFragmentPresenter;
 import org.smartregister.commonregistry.CommonPersonObjectClient;
+import org.smartregister.commonregistry.CommonRepository;
 import org.smartregister.opd.fragment.BaseOpdRegisterFragment;
 import org.smartregister.opd.model.OpdRegisterFragmentModel;
 import org.smartregister.view.customcontrols.CustomFontTextView;
@@ -80,6 +81,15 @@ public class CoreAllClientsRegisterFragment extends BaseOpdRegisterFragment {
     @Override
     protected int getToolBarTitle() {
         return R.string.menu_all_clients;
+    }
+
+    @Override
+    protected boolean isValidFilterForFts(CommonRepository commonRepository) {
+        // The All Clients query provider accepts search text and supplies the primary select.
+        if (mainSelect == null) {
+            return commonRepository.isFts() && filters != null;
+        }
+        return super.isValidFilterForFts(commonRepository);
     }
 
     @Override

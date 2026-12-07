@@ -215,8 +215,11 @@ public class CoreChildProfilePresenter implements CoreChildProfileContract.Prese
 
     @Override
     public void undoVisitNotDone() {
-        hideProgressBar();
-        getView().showUndoVisitNotDoneView();
+        CoreChildProfileContract.View childView = getView();
+        if (childView != null) {
+            childView.hideProgressBar();
+            childView.showUndoVisitNotDoneView();
+        }
     }
 
     @Override
