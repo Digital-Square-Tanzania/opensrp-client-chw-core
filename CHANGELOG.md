@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+- Export KVP `2.0.9-KITUONI-UCSW-452-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-452-SNAPSHOT` for the PrEP Screening Save-to-Submit correction (UCSW-452).
+
 - Export KVP `2.0.9-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` for Kituoni Biomedical completion (UCSW-407).
 
 
