@@ -1,5 +1,6 @@
 package org.smartregister.chw.core.fragment;
 
+import android.app.Application;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 
@@ -9,7 +10,9 @@ import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
+import org.robolectric.annotation.Config;
 import org.robolectric.util.ReflectionHelpers;
+import org.robolectric.util.ReflectionHelpers.ClassParameter;
 import org.smartregister.chw.anc.util.DBConstants;
 import org.smartregister.chw.core.BaseUnitTest;
 import org.smartregister.chw.core.utils.CoreConstants;
@@ -33,6 +36,18 @@ public class CorePncRegisterFragmentTest extends BaseUnitTest {
         MockitoAnnotations.initMocks(this);
         fragment = Mockito.mock(CorePncRegisterFragment.class, Mockito.CALLS_REAL_METHODS);
         ReflectionHelpers.setField(fragment, "presenter", presenter);
+    }
+
+    @Test
+    @Config(application = Application.class)
+    public void searchUsesAnEscapedSqlPatternForApostrophesInNames() {
+        String filter = ReflectionHelpers.callInstanceMethod(fragment, "getSearchFilter",
+                ClassParameter.from(String.class, "O'Neil"));
+
+        Assert.assertEquals("ec_family_member.first_name like '%O''Neil%' "
+                + "or ec_family_member.last_name like '%O''Neil%' "
+                + "or ec_family_member.middle_name like '%O''Neil%' "
+                + "or ec_family_member.unique_id like '%O''Neil%'", filter.trim().replaceAll(" +", " "));
     }
 
     @Test

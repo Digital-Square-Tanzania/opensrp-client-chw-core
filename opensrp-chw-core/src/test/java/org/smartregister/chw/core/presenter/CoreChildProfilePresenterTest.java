@@ -18,6 +18,7 @@ import org.smartregister.chw.core.utils.CoreConstants;
 import org.smartregister.commonregistry.CommonPersonObjectClient;
 import org.smartregister.repository.AllSharedPreferences;
 
+import java.lang.ref.WeakReference;
 import java.util.Date;
 
 public class CoreChildProfilePresenterTest {
@@ -135,6 +136,26 @@ public class CoreChildProfilePresenterTest {
         long value = 1234L;
         profilePresenter.updateVisitNotDone(value);
         Mockito.verify(interactor).updateVisitNotDone(value, profilePresenter);
+    }
+
+    @Test
+    public void undoVisitNotDoneIgnoresAnExpiredViewReference() {
+        WeakReference<CoreChildProfileContract.View> viewReference = new WeakReference<>(view);
+        profilePresenter.setView(viewReference);
+        viewReference.clear();
+
+        profilePresenter.undoVisitNotDone();
+
+        Mockito.verify(view, Mockito.never()).hideProgressBar();
+        Mockito.verify(view, Mockito.never()).showUndoVisitNotDoneView();
+    }
+
+    @Test
+    public void undoVisitNotDoneUpdatesTheActiveView() {
+        profilePresenter.undoVisitNotDone();
+
+        Mockito.verify(view).hideProgressBar();
+        Mockito.verify(view).showUndoVisitNotDoneView();
     }
 
 

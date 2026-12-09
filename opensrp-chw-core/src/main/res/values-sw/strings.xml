@@ -35,6 +35,7 @@
 
     <!--Navigation side menu -->
     <string name="device_to_device">Device-to-device sync</string>
+    <string name="device_to_device_sync_unavailable">Usawazishaji kati ya vifaa haupatikani. Ingia kwa akaunti iliyopangiwa timu.</string>
     <string name="choose_language">Chagua lugha</string>
     <string name="menu_all_clients">Wateja wote</string>
     <string name="menu_all_families">Kaya Zote</string>
@@ -475,6 +476,7 @@
 
     <!---All Clients Register -->
     <string name="return_to_all_client">Rudi kwa wateja wote</string>
+    <string name="family_details_not_available">Taarifa za kaya hazipatikani kwa mteja huyu</string>
     <string name="return_to_notification_details">Rudi kwenye mrejesho</string>
 
     <string name="indicator">Kiashiria</string>

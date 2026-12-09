@@ -7,7 +7,6 @@ import static org.smartregister.chw.hiv.util.Constants.ActivityPayload.HIV_MEMBE
 import android.content.Context;
 import android.content.Intent;
 import android.os.AsyncTask;
-import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.RelativeLayout;
@@ -82,8 +81,8 @@ public abstract class CoreHivProfileActivity extends BaseHivProfileActivity impl
     }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreation() {
+        super.onCreation();
         initializeNotificationReferralRecyclerView();
         updateToolbarTitle(this, R.id.toolbar_title, getHivMemberObject().getFamilyName());
     }
