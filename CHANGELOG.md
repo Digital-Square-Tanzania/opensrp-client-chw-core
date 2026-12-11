@@ -7,12 +7,46 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+- Export KVP `2.0.9-KITUONI-UCSW-452-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-452-SNAPSHOT` for the PrEP Screening Save-to-Submit correction (UCSW-452).
 - Export Mother Mentor `1.0.5-SNAPSHOT` (code 86) through Core
   `2.2.0-MOTHER-MENTOR-ALPHA-86-MOH-SNAPSHOT` (code 222) with the Child EID
   HEI save/reopen correction and the standalone confirmation History fix.
   [UCSW-437](https://multica.ai/ucs-workspace/issues/UCSW-437)
   [UCSW-439](https://multica.ai/ucs-workspace/issues/UCSW-439)
   [UCSW-434](https://multica.ai/ucs-workspace/issues/UCSW-434)
+
+- Export KVP `2.0.9-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-407-BIOMEDICAL-SNAPSHOT` for Kituoni Biomedical completion (UCSW-407).
+
+
+- Export KVP `2.0.8-KITUONI-UCSW-401-DIABETES-TIMESTAMPS-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-401-DIABETES-TIMESTAMPS-SNAPSHOT` for PrEP draft timestamp compatibility (UCSW-401).
+
+- Export KVP `2.0.8-KITUONI-UCSW-401-PROFILE-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-401-PROFILE-SNAPSHOT` for the PrEP profile lifecycle repair (UCSW-401).
+
+- Export KVP `2.0.8-KITUONI-UCSW-366-COMBINED-SNAPSHOT` from Core `2.2.7-KITUONI-UCSW-366-COMBINED-SNAPSHOT` for the Kituoni PrEP combined delivery (UCSW-366).
+
+### Fixed
+
+- Record a failed local MARP projection attempt only after checking the exact service-card event against persisted service data. Export KVP `2.0.5-KITUONI-UCSW-200-VISIT-23-SNAPSHOT` for this stack. Select Core `2.2.4-KITUONI-UCSW-200-VISIT-23-SNAPSHOT` (code 194) with the existing `-PVERSION_NAME` and `-PVERSION_CODE` build properties for the Kituoni candidate. The existing Mother Mentor alpha retains its landed release revision (UCSW-200).
+
+## 2.2.2-KITUONI-UCSW-186-VISIT-14-SNAPSHOT — 2026-11-25
+
+### Changed
+
+- Export KVP `2.0.4-KITUONI-UCSW-186-VISIT-14-SNAPSHOT` for Kituoni MARP Behavioral completion. Set the Core version code to 192 (UCSW-186).
+
+## 2.2.1-KITUONI-UCSW-47-VISIT-10-SNAPSHOT — 2026-11-25
+
+### Changed
+
+- Export KVP `2.0.3-KITUONI-UCSW-47-VISIT-10-SNAPSHOT` for the Kituoni Cervical Cancer Screening completion rule (UCSW-47). Set the Core version code to 191.
+
+## 2.2.0-KITUONI-UCSW-48-VISIT-9-SNAPSHOT — 2026-11-24
+
+### Changed
+
+- Resolve the existing JarJar Gradle plugin from a checkout-local Maven repository scoped to its exact snapshot, with upstream Apache-2.0 and MIT notices (UCSW-48).
+- Resolve the existing OpenSRP Plan Evaluator `0.0.19-SNAPSHOT` from a repository restricted to that exact coordinate, with the upstream Apache-2.0 attribution and license (UCSW-48).
+- Export KVP `2.0.2-KITUONI-UCSW-48-VISIT-9-RECOVERY1-SNAPSHOT` for the Kituoni Biomedical completion repair and set the Core version code to 190 (UCSW-48).
 
 ## Mother Mentor Alpha 82 — 2026-12-05
 
