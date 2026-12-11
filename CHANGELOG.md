@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+- Export KVP `2.0.9-KITUONI-UCSW-452-SNAPSHOT` from Core `2.2.8-KITUONI-UCSW-452-SNAPSHOT` for the PrEP Screening Save-to-Submit correction (UCSW-452).
 - Export Mother Mentor `1.0.5-SNAPSHOT` (code 86) through Core
   `2.2.0-MOTHER-MENTOR-ALPHA-86-MOH-SNAPSHOT` (code 222) with the Child EID
   HEI save/reopen correction and the standalone confirmation History fix.
